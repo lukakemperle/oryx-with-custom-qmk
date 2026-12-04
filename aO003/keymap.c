@@ -555,37 +555,63 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
 }
 #endif
 
-// A (Cmd) and S (Opt) never combine with each other, however long the hold:
-// A held + S tapped types "as", S held + A tapped types "sa". Cmd+S / Opt+A
-// must come from the other hand (; + S, L + A). Chordal Hold alone only acts
-// within the tapping term; this also covers a slow first key of a word.
-// A deliberate Cmd+Opt chord (A and S BOTH held) is untouched: only a *tap*
-// of the other key cancels the modifier.
+// Home-row mods never combine with a home-row key of the SAME hand, however
+// long the hold: one held home-row mod + a *tap* of another home-row key on
+// that hand drops the modifier and types both letters ("as", "df", "lk" ...).
+// Modifier + home-row letter must come from the other hand (; + S = Cmd+S,
+// K + F = Shift+F). Not affected: other keys of the same hand (A + W = Cmd+W),
+// and deliberate multi-mod chords - when two or more same-hand home-row mods
+// are held (e.g. A + D held, tap F = Cmd+Shift+F), nothing is cancelled.
+// Chordal Hold (Oryx) already settles same-hand rolls within the tapping term;
+// this also covers a first key held longer than the term.
 // Called first thing in Oryx's process_record_user (inserted by
 // scripts/patch_keymap.py on every build).
-static bool hrm_a_held = false; // A settled as Cmd (hold)
-static bool hrm_s_held = false; // S settled as Opt (hold)
+typedef struct {
+    uint16_t keycode;  // the home-row mod-tap
+    uint8_t  mod_bits; // modifier it holds
+    uint16_t tap;      // letter it types
+    bool     left;     // hand
+} hrm_key_t;
+
+static const hrm_key_t hrm_keys[] = {
+    {MT(MOD_LGUI, KC_A),    MOD_BIT(KC_LGUI), KC_A,    true },
+    {MT(MOD_LALT, KC_S),    MOD_BIT(KC_LALT), KC_S,    true },
+    {MT(MOD_LSFT, KC_D),    MOD_BIT(KC_LSFT), KC_D,    true },
+    {MT(MOD_LCTL, KC_F),    MOD_BIT(KC_LCTL), KC_F,    true },
+    {MT(MOD_RCTL, KC_J),    MOD_BIT(KC_RCTL), KC_J,    false},
+    {MT(MOD_RSFT, KC_K),    MOD_BIT(KC_RSFT), KC_K,    false},
+    {MT(MOD_RALT, KC_L),    MOD_BIT(KC_RALT), KC_L,    false},
+    {MT(MOD_RGUI, KC_SCLN), MOD_BIT(KC_RGUI), KC_SCLN, false},
+};
+#define HRM_COUNT (sizeof(hrm_keys) / sizeof(hrm_keys[0]))
+static bool hrm_held[HRM_COUNT]; // settled as hold (modifier active)
 
 bool process_record_custom(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        case MT(MOD_LGUI, KC_A):
-            if (record->tap.count == 0) {
-                hrm_a_held = record->event.pressed;
-            } else if (record->event.pressed && hrm_s_held) {
-                unregister_mods(MOD_BIT(KC_LALT)); // drop S's Opt, type the s
-                hrm_s_held = false;
-                tap_code(KC_S);
+    for (uint8_t i = 0; i < HRM_COUNT; i++) {
+        if (keycode != hrm_keys[i].keycode) {
+            continue;
+        }
+        if (record->tap.count == 0) { // hold press / hold release
+            hrm_held[i] = record->event.pressed;
+            return true;
+        }
+        if (!record->event.pressed) {
+            return true;
+        }
+        // Tap of home-row key i: is exactly one other same-hand mod held?
+        uint8_t n = 0, held = 0;
+        for (uint8_t j = 0; j < HRM_COUNT; j++) {
+            if (j != i && hrm_held[j] && hrm_keys[j].left == hrm_keys[i].left) {
+                n++;
+                held = j;
             }
-            break;
-        case MT(MOD_LALT, KC_S):
-            if (record->tap.count == 0) {
-                hrm_s_held = record->event.pressed;
-            } else if (record->event.pressed && hrm_a_held) {
-                unregister_mods(MOD_BIT(KC_LGUI)); // drop A's Cmd, type the a
-                hrm_a_held = false;
-                tap_code(KC_A);
-            }
-            break;
+        }
+        if (n == 1) {
+            unregister_mods(hrm_keys[held].mod_bits);
+            hrm_held[held] = false;
+            tap_code(hrm_keys[held].tap);
+        }
+        return true;
     }
     return true;
 }
