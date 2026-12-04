@@ -20,11 +20,11 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(8, KC_1)
-#define DUAL_FUNC_1 LT(5, KC_F18)
-#define DUAL_FUNC_2 LT(11, KC_X)
-#define DUAL_FUNC_3 LT(3, KC_F10)
-#define DUAL_FUNC_4 LT(5, KC_F11)
+#define DUAL_FUNC_0 LT(2, KC_1)
+#define DUAL_FUNC_1 LT(8, KC_5)
+#define DUAL_FUNC_2 LT(3, KC_T)
+#define DUAL_FUNC_3 LT(10, KC_F23)
+#define DUAL_FUNC_4 LT(8, KC_F18)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -164,9 +164,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         case MT(MOD_LALT | MOD_LGUI | MOD_LCTL | MOD_LSFT, KC_ESCAPE):
             return TAPPING_TERM + 75;
         case MT(MOD_LGUI, KC_A):
-            return TAPPING_TERM -25;
+            return TAPPING_TERM + 25;
         case MT(MOD_LALT, KC_S):
-            return TAPPING_TERM -25;
+            return TAPPING_TERM + 25;
         case MT(MOD_LSFT, KC_D):
             return TAPPING_TERM -25;
         case MT(MOD_LCTL, KC_F):
