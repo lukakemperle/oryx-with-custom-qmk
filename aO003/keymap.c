@@ -20,11 +20,11 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(10, KC_F5)
-#define DUAL_FUNC_1 LT(5, KC_C)
-#define DUAL_FUNC_2 LT(11, KC_F4)
-#define DUAL_FUNC_3 LT(6, KC_F22)
-#define DUAL_FUNC_4 LT(4, KC_T)
+#define DUAL_FUNC_0 LT(8, KC_1)
+#define DUAL_FUNC_1 LT(5, KC_F18)
+#define DUAL_FUNC_2 LT(11, KC_X)
+#define DUAL_FUNC_3 LT(3, KC_F10)
+#define DUAL_FUNC_4 LT(5, KC_F11)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -127,6 +127,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
 };
 
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R', 
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R', 
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R', 
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R', 
+  '*', '*', '*', '*'
+);
 
 const uint16_t PROGMEM combo0[] = { LT(6, KC_Z), KC_X, COMBO_END};
 const uint16_t PROGMEM combo1[] = { KC_X, KC_C, COMBO_END};
