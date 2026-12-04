@@ -362,7 +362,10 @@ tap_dance_action_t tap_dance_actions[] = {
         [DANCE_1] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_1_finished, dance_1_reset),
 };
 
+bool process_record_custom(uint16_t keycode, keyrecord_t *record);
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  if (!process_record_custom(keycode, record)) return false;
   switch (keycode) {
   case QK_MODS ... QK_MODS_MAX:
     // Mouse and consumer keys (volume, media) with modifiers work inconsistently across operating systems,
@@ -551,6 +554,41 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
     return get_chordal_hold_default(tap_hold_record, other_record);
 }
 #endif
+
+// A (Cmd) and S (Opt) never combine with each other, however long the hold:
+// A held + S tapped types "as", S held + A tapped types "sa". Cmd+S / Opt+A
+// must come from the other hand (; + S, L + A). Chordal Hold alone only acts
+// within the tapping term; this also covers a slow first key of a word.
+// A deliberate Cmd+Opt chord (A and S BOTH held) is untouched: only a *tap*
+// of the other key cancels the modifier.
+// Called first thing in Oryx's process_record_user (inserted by
+// scripts/patch_keymap.py on every build).
+static bool hrm_a_held = false; // A settled as Cmd (hold)
+static bool hrm_s_held = false; // S settled as Opt (hold)
+
+bool process_record_custom(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case MT(MOD_LGUI, KC_A):
+            if (record->tap.count == 0) {
+                hrm_a_held = record->event.pressed;
+            } else if (record->event.pressed && hrm_s_held) {
+                unregister_mods(MOD_BIT(KC_LALT)); // drop S's Opt, type the s
+                hrm_s_held = false;
+                tap_code(KC_S);
+            }
+            break;
+        case MT(MOD_LALT, KC_S):
+            if (record->tap.count == 0) {
+                hrm_s_held = record->event.pressed;
+            } else if (record->event.pressed && hrm_a_held) {
+                unregister_mods(MOD_BIT(KC_LGUI)); // drop A's Cmd, type the a
+                hrm_a_held = false;
+                tap_code(KC_A);
+            }
+            break;
+    }
+    return true;
+}
 
 // ============================================================
 // END CUSTOM QMK
