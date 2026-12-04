@@ -525,6 +525,26 @@ void matrix_scan_user(void) {
         tap_code16(LALT(LSFT(KC_F16)));
     }
 }
+// Chordal Hold (switched on in Oryx -> HOLDING) only for the home-row mods
+// A S D F / J K L ; (and the ' Meh key): a same-hand roll like "as" or "sa"
+// stays two letters instead of becoming Cmd+S / Opt+A. Opposite-hand chords
+// and deliberate holds (longer than the tapping term) still give the modifier.
+// Layer keys (V, Z, R, E and the thumb keys) and the Caps/Hyper key keep the
+// old behaviour, so one-hand layer use (e.g. V + ` window cycling) still works.
+// Without CHORDAL_HOLD in config.h (Oryx switch off) this compiles to nothing.
+#ifdef CHORDAL_HOLD
+bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
+                      uint16_t other_keycode, keyrecord_t *other_record) {
+    if (IS_QK_LAYER_TAP(tap_hold_keycode)) {
+        return true;
+    }
+    if (tap_hold_keycode == MT(MOD_LALT | MOD_LGUI | MOD_LCTL | MOD_LSFT, KC_ESCAPE)) {
+        return true;
+    }
+    return get_chordal_hold_default(tap_hold_record, other_record);
+}
+#endif
+
 // ============================================================
 // END CUSTOM QMK
 // ============================================================
