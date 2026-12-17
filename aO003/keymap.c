@@ -493,8 +493,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 // Layer 9 (gaming, combo k+l): tap Opt+F16 on enter, Opt+Shift+F16 on exit
 // to show/hide the Mouseless overlay.
-// Layer 11 (mouse, hold E): hold F15 while active so Mouseless stays in free
-// mode; release F15 on layer exit.
+// Layers 8 (MSLS, hold E) and 12 (MS-C, hold C): hold F15 while either is
+// active so Mouseless stays in free mode; release F15 when both are off.
 // Taps are deferred to matrix_scan_user so layer_state_set_user stays side-effect free.
 
 static bool kl_l9_active     = false;
@@ -504,7 +504,7 @@ static bool msls_free_active = false;
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     bool l9_now  = (state >> 9)  & 1;
-    bool l8_now  = (state >> 8)  & 1;
+    bool l8_now  = ((state >> 8) & 1) || ((state >> 12) & 1);  // MSLS or MS-C
 
     if (l9_now && !kl_l9_active) {
         kl_l9_send_show = true;
