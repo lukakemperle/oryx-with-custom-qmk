@@ -20,11 +20,11 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(14, KC_F2)
-#define DUAL_FUNC_1 LT(14, KC_F13)
-#define DUAL_FUNC_2 LT(4, KC_3)
-#define DUAL_FUNC_3 LT(14, KC_5)
-#define DUAL_FUNC_4 LT(7, KC_A)
+#define DUAL_FUNC_0 LT(10, KC_I)
+#define DUAL_FUNC_1 LT(7, KC_F12)
+#define DUAL_FUNC_2 LT(11, KC_4)
+#define DUAL_FUNC_3 LT(10, KC_K)
+#define DUAL_FUNC_4 LT(6, KC_K)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -91,11 +91,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                     KC_SPACE,       LCTL(KC_ESCAPE),                                KC_TRANSPARENT, KC_Z
   ),
   [9] = LAYOUT_voyager(
-    TO(0),          KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_MINUS,       
+    KC_ESCAPE,      KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_MINUS,       
     KC_TAB,         KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_TRANSPARENT, 
     KC_LEFT_ALT,    KC_A,           KC_S,           KC_D,           KC_F,           KC_G,                                           KC_H,           KC_J,           KC_K,           KC_L,           KC_SCLN,        KC_RIGHT_ALT,   
-    KC_LEFT_GUI,    KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       KC_RIGHT_GUI,   
-                                                    KC_SPACE,       KC_TRANSPARENT,                                 KC_ESCAPE,      KC_SPACE
+    KC_LEFT_SHIFT,  KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       KC_RIGHT_GUI,   
+                                                    KC_SPACE,       KC_TRANSPARENT,                                 KC_ESCAPE,      KC_ENTER
   ),
   [10] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
@@ -156,7 +156,7 @@ combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo6, KC_ENTER),
     COMBO(combo7, KC_SPACE),
     COMBO(combo8, LALT(LGUI(LCTL(KC_G)))),
-    COMBO(combo9, TG(9)),
+    COMBO(combo9, LALT(KC_F17)),
 };
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
