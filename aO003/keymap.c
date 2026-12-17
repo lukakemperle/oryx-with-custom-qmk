@@ -20,25 +20,25 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(4, KC_U)
-#define DUAL_FUNC_1 LT(1, KC_F19)
-#define DUAL_FUNC_2 LT(15, KC_V)
-#define DUAL_FUNC_3 LT(2, KC_E)
-#define DUAL_FUNC_4 LT(12, KC_F3)
+#define DUAL_FUNC_0 LT(8, KC_C)
+#define DUAL_FUNC_1 LT(2, KC_F5)
+#define DUAL_FUNC_2 LT(1, KC_V)
+#define DUAL_FUNC_3 LT(11, KC_F15)
+#define DUAL_FUNC_4 LT(15, KC_F23)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
     KC_GRAVE,       KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_MINUS,       
     KC_TAB,         KC_Q,           KC_W,           LT(8, KC_E),    LT(7, KC_R),    KC_T,                                           KC_Y,           TD(DANCE_0),    KC_I,           KC_O,           KC_P,           KC_BSLS,        
     MT(MOD_LALT | MOD_LGUI | MOD_LCTL | MOD_LSFT, KC_ESCAPE),MT(MOD_LGUI, KC_A),MT(MOD_LALT, KC_S),MT(MOD_LSFT, KC_D),MT(MOD_LCTL, KC_F),KC_G,                                           KC_H,           MT(MOD_RCTL, KC_J),MT(MOD_RSFT, KC_K),MT(MOD_RALT, KC_L),MT(MOD_RGUI, KC_SCLN),MT(MOD_RCTL | MOD_RSFT | MOD_LALT, KC_QUOTE),
-    KC_MEH,         LT(6, KC_Z),    KC_X,           KC_C,           LT(4, KC_V),    KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         LT(6, KC_SLASH),KC_EQUAL,       
-                                                    LT(1, KC_SPACE),LT(12, KC_BSPC),                                LT(2, KC_ENTER),KC_SPACE
+    KC_MEH,         LT(6, KC_Z),    KC_X,           LT(12, KC_C),   LT(4, KC_V),    KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         LT(6, KC_SLASH),KC_EQUAL,       
+                                                    LT(1, KC_SPACE),LT(13, KC_BSPC),                                LT(2, KC_ENTER),KC_SPACE
   ),
   [1] = LAYOUT_voyager(
     RGB_TOG,        TOGGLE_LAYER_COLOR,RGB_MODE_FORWARD,RGB_SLD,        RGB_VAD,        RGB_VAI,                                        KC_TRANSPARENT, KC_TRANSPARENT, ST_MACRO_0,     ST_MACRO_1,     LALT(LCTL(LSFT(KC_W))),QK_BOOT,        
     KC_TRANSPARENT, KC_TRANSPARENT, KC_AUDIO_VOL_DOWN,KC_AUDIO_MUTE,  KC_AUDIO_VOL_UP,LCTL(LSFT(KC_F20)),                                KC_TRANSPARENT, LALT(KC_LEFT),  KC_DELETE,      LALT(KC_RIGHT), KC_BSPC,        DUAL_FUNC_0,    
     KC_ENTER,       KC_LEFT_GUI,    KC_LEFT_ALT,    KC_LEFT_SHIFT,  KC_LEFT_CTRL,   LGUI(LCTL(KC_LBRC)),                                KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       KC_ENTER,       KC_RIGHT,       
-    KC_TRANSPARENT, KC_ENTER,       LGUI(KC_Z),     LGUI(LSFT(KC_Z)),KC_F13,         LGUI(LCTL(KC_SPACE)),                                RGUI(KC_BSPC),  LALT(KC_BSPC),  LALT(KC_DELETE),ST_MACRO_2,     ST_MACRO_3,     KC_TRANSPARENT, 
+    KC_TRANSPARENT, KC_ENTER,       LGUI(KC_Z),     KC_TRANSPARENT, KC_F13,         LGUI(LCTL(KC_SPACE)),                                RGUI(KC_BSPC),  LALT(KC_BSPC),  LALT(KC_DELETE),ST_MACRO_2,     ST_MACRO_3,     KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_F20,         KC_F20
   ),
   [2] = LAYOUT_voyager(
@@ -94,8 +94,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     TO(0),          KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_MINUS,       
     KC_TAB,         KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_TRANSPARENT, 
     KC_LEFT_ALT,    KC_A,           KC_S,           KC_D,           KC_F,           KC_G,                                           KC_H,           KC_J,           KC_K,           KC_L,           KC_SCLN,        KC_RIGHT_ALT,   
-    KC_LEFT_SHIFT,  KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       KC_RIGHT_GUI,   
-                                                    KC_SPACE,       LALT(KC_F17),                                   KC_ENTER,       KC_H
+    KC_LEFT_GUI,    KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       KC_RIGHT_GUI,   
+                                                    KC_SPACE,       KC_TRANSPARENT,                                 KC_ESCAPE,      KC_SPACE
   ),
   [10] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
@@ -112,13 +112,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                     KC_MS_ACCEL2,   KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [12] = LAYOUT_voyager(
+    KC_TRANSPARENT, KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_MINUS,       
+    KC_TRANSPARENT, KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_BSLS,        
+    TO(0),          KC_A,           KC_S,           KC_D,           KC_F,           KC_G,                                           KC_NO,          KC_J,           KC_K,           KC_L,           KC_SCLN,        KC_TRANSPARENT, 
+    KC_TRANSPARENT, KC_Z,           KC_X,           KC_TRANSPARENT, KC_V,           KC_B,                                           KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       KC_EQUAL,       
+                                                    KC_SPACE,       LCTL(KC_ESCAPE),                                KC_TRANSPARENT, KC_Z
+  ),
+  [13] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_F13,         KC_F14,         KC_ENTER,       KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, LGUI(KC_F13),   LCTL(KC_F13),   LSFT(KC_F13),   KC_F13,                                         KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
-  [13] = LAYOUT_voyager(
+  [14] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_TRANSPARENT, 
     MT(MOD_LALT, KC_ESCAPE),KC_A,           KC_S,           KC_D,           KC_F,           KC_G,                                           KC_H,           KC_J,           KC_K,           KC_L,           KC_SCLN,        KC_TRANSPARENT, 
@@ -136,27 +143,23 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
 );
 
 const uint16_t PROGMEM combo0[] = { LT(6, KC_Z), KC_X, COMBO_END};
-const uint16_t PROGMEM combo1[] = { KC_X, KC_C, COMBO_END};
-const uint16_t PROGMEM combo2[] = { KC_C, LT(4, KC_V), COMBO_END};
-const uint16_t PROGMEM combo3[] = { LT(4, KC_V), KC_B, COMBO_END};
-const uint16_t PROGMEM combo4[] = { MT(MOD_LALT, KC_S), MT(MOD_LSFT, KC_D), COMBO_END};
-const uint16_t PROGMEM combo5[] = { KC_Q, LT(7, KC_R), COMBO_END};
-const uint16_t PROGMEM combo6[] = { MT(MOD_LCTL, KC_F), MT(MOD_RCTL, KC_J), COMBO_END};
-const uint16_t PROGMEM combo7[] = { MT(MOD_LCTL, KC_F), MT(MOD_LSFT, KC_D), COMBO_END};
-const uint16_t PROGMEM combo8[] = { MT(MOD_LSFT, KC_D), MT(MOD_RSFT, KC_K), COMBO_END};
-const uint16_t PROGMEM combo9[] = { MT(MOD_RSFT, KC_K), MT(MOD_RALT, KC_L), COMBO_END};
+const uint16_t PROGMEM combo1[] = { LT(4, KC_V), KC_B, COMBO_END};
+const uint16_t PROGMEM combo2[] = { MT(MOD_LALT, KC_S), MT(MOD_LSFT, KC_D), COMBO_END};
+const uint16_t PROGMEM combo3[] = { KC_Q, LT(7, KC_R), COMBO_END};
+const uint16_t PROGMEM combo4[] = { MT(MOD_LCTL, KC_F), MT(MOD_RCTL, KC_J), COMBO_END};
+const uint16_t PROGMEM combo5[] = { MT(MOD_LCTL, KC_F), MT(MOD_LSFT, KC_D), COMBO_END};
+const uint16_t PROGMEM combo6[] = { MT(MOD_LSFT, KC_D), MT(MOD_RSFT, KC_K), COMBO_END};
+const uint16_t PROGMEM combo7[] = { MT(MOD_RSFT, KC_K), MT(MOD_RALT, KC_L), COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo0, LGUI(KC_Z)),
-    COMBO(combo1, RGUI(KC_X)),
-    COMBO(combo2, RGUI(KC_C)),
-    COMBO(combo3, RGUI(KC_V)),
-    COMBO(combo4, KC_ESCAPE),
-    COMBO(combo5, KC_ENTER),
-    COMBO(combo6, KC_ENTER),
-    COMBO(combo7, KC_SPACE),
-    COMBO(combo8, LALT(LGUI(LCTL(KC_G)))),
-    COMBO(combo9, LALT(KC_F17)),
+    COMBO(combo1, RGUI(KC_V)),
+    COMBO(combo2, KC_ESCAPE),
+    COMBO(combo3, KC_ENTER),
+    COMBO(combo4, KC_ENTER),
+    COMBO(combo5, KC_SPACE),
+    COMBO(combo6, LALT(LGUI(LCTL(KC_G)))),
+    COMBO(combo7, TG(9)),
 };
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
@@ -212,7 +215,7 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
 
     [11] = { {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204}, {236,218,204} },
 
-    [12] = { {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204} },
+    [13] = { {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204}, {100,218,204} },
 
 };
 
@@ -259,8 +262,8 @@ bool rgb_matrix_indicators_user(void) {
       case 11:
         set_layer_color(11);
         break;
-      case 12:
-        set_layer_color(12);
+      case 13:
+        set_layer_color(13);
         break;
      default:
         if (rgb_matrix_get_flags() == LED_FLAG_NONE) {
